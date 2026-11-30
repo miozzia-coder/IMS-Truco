@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Torneo de Truco IMS 2026</title>
+  <style>
+    :root{--y:#F5A623;--yd:#D98E16;--ys:#FFF8EB;--bk:#121417;--bg:#EEF1F5;--w:#FFF;--bd:#DCE2E8;--tx:#18202A;--mu:#5E6A78;--ar:#74ACDF}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--tx);min-height:100vh}
+    .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--w);display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    @media(min-width:520px){body{padding:20px 12px}.app{min-height:auto;border-radius:20px;overflow:hidden;border:1px solid var(--bd)}}
+    .bar{height:5px;background:linear-gradient(90deg,var(--ar) 0 36%,#FFF 36% 64%,var(--ar) 64% 100%)}
+    .hd{background:linear-gradient(180deg,#1E2229 0%,var(--bk) 100%);color:#FFF;padding:22px 20px 24px;text-align:center;border-bottom:4px solid var(--y)}
+    .logo{width:160px;height:auto;margin-bottom:6px}
+    .cards{width:150px;height:94px;margin:2px auto 6px;display:block}
+    .hd h1{margin:4px 0 8px;font-size:21px;font-weight:800}
+    .pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    .p-y{background:var(--y);color:var(--bk);font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px}
+    .p-d{background:rgba(255,255,255,.1);color:#F3F4F6;font-weight:600;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+    .bd{padding:22px 20px 26px;flex:1}
+    .lead{margin:0 0 18px;font-size:14.5px;color:var(--mu);line-height:1.45}
+    .f{margin-bottom:16px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#2D3748}
+    .inp{width:100%;height:50px;padding:0 14px;font-size:16px;border:1.5px solid var(--bd);border-radius:12px;background:#F9FAFB;color:var(--tx);outline:none}
+    .inp:focus{border-color:var(--y);background:#FFF}
+    .btn{width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border:none;font-size:15.5px;font-weight:800;cursor:pointer}
+    .btn:disabled{opacity:.65;cursor:not-allowed}
+    .by{background:var(--y);color:var(--bk)}
+    .by:hover:not(:disabled){background:var(--yd)}
+    .bs{background:#FFF;color:var(--mu);border:1.5px solid var(--bd);margin-top:10px;font-size:14px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F1F3F6;padding:4px;border-radius:12px;margin-bottom:18px}
+    .tab{padding:10px;text-align:center;font-size:13.5px;font-weight:700;border-radius:9px;cursor:pointer;color:var(--mu)}
+    .tab.on{background:#FFF;color:var(--bk);box-shadow:0 2px 6px rgba(0,0,0,.07)}
+    .chip{background:var(--ys);border:1px solid #F5D08A;padding:12px 14px;border-radius:12px;margin-bottom:16px;font-size:14px}
+    .al{padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:16px}
+    .al-e{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+    .al-w{background:var(--ys);border:1px solid #FDE68A;color:#78350F}
+    .list{max-height:190px;overflow-y:auto;border:1px solid var(--bd);border-radius:12px;margin-top:8px;background:#FFF}
+    .row{padding:11px 13px;font-size:14px;border-bottom:1px solid #F1F5F9;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .row:last-child{border-bottom:none}
+    .row:hover{background:var(--ys)}
+    .tag{font-size:11.5px;font-weight:800;background:var(--y);color:var(--bk);padding:3px 8px;border-radius:6px;flex-shrink:0}
+    .sel{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ys);border:1.5px solid var(--y);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700}
+    .rm{background:none;border:none;color:#991B1B;font-weight:800;cursor:pointer;font-size:13px;flex-shrink:0}
+    .tkt{background:linear-gradient(180deg,#181C24 0%,var(--bk) 100%);color:#FFF;border-radius:16px;padding:20px;margin-bottom:14px}
+    .tkt-ok{display:inline-block;background:rgba(16,185,129,.18);color:#34D399;border:1px solid rgba(52,211,153,.35);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+    .tkt h3{margin:0 0 4px;font-size:19px;color:var(--y)}
+    .tkt hr{border:none;border-top:1.5px dashed rgba(255,255,255,.18);margin:14px 0}
+    .tkt div{font-size:14px;padding:3px 0}
+    .ft{text-align:center;padding:14px 16px;font-size:12px;color:var(--mu);border-top:1px solid #F1F5F9;background:#FAFBFD}
+    .off{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bar"></div>
+    <header class="hd">
+      <svg class="logo" viewBox="0 0 260 92" xmlns="http://www.w3.org/2000/svg">
+        <rect x="35" y="10" width="14" height="54" fill="#FFF"/>
+        <polygon points="69,64 69,10 83,10 110,40 137,10 151,10 151,64 137,64 137,31 110,60 83,31 83,64" fill="#FFF"/>
+        <polygon points="93,64 110,46 127,64" fill="#F5A623"/>
+        <path d="M222,18 C214,12 204,10 194,10 C177,10 167,18 167,28 C167,39 178,42 193,44 C206,46 211,48 211,53 C211,58 204,61 194,61 C183,61 175,57 168,51 L160,61 C169,69 181,73 194,73 C213,73 225,65 225,52 C225,40 214,36 198,34 C186,32 181,30 181,26 C181,22 186,19 195,19 C203,19 210,22 215,26 Z" fill="#FFF"/>
+        <text x="130" y="85" fill="#FFF" font-size="7.2" font-weight="600" letter-spacing="1.05" text-anchor="middle" font-family="Arial,sans-serif">INTERNATIONAL MERCHANDISING SOLUTIONS</text>
+      </svg>
+      <svg class="cards" viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(62,54) rotate(-14)">
+          <rect x="-28" y="-40" width="56" height="80" rx="7" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="-20" y="-24" fill="#1E293B" font-size="11" font-weight="800">1</text>
+          <path d="M-4,24 L-4,-16 C-4,-22 4,-22 4,-16 L4,24 Z" fill="#8B5A2B" stroke="#451A03" stroke-width="1.2"/>
+          <circle cx="-6" cy="-5" r="3.5" fill="#16A34A"/>
+          <circle cx="6" cy="5" r="3.5" fill="#16A34A"/>
+        </g>
+        <g transform="translate(116,53) rotate(13)">
+          <rect x="-28" y="-40" width="56" height="80" rx="7" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="-20" y="-24" fill="#1E293B" font-size="11" font-weight="800">1</text>
+          <polygon points="0,-27 -5.5,8 0,13 5.5,8" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.2"/>
+          <rect x="-11" y="8" width="22" height="3.5" rx="1.5" fill="#F5A623"/>
+          <rect x="-2" y="11.5" width="4" height="11" fill="#92400E"/>
+        </g>
+        <g transform="translate(90,94)">
+          <circle r="11" fill="#74ACDF" stroke="#121417" stroke-width="1.8"/>
+          <circle r="7" fill="#FFF"/>
+          <circle r="3.2" fill="#F5A623"/>
+        </g>
+      </svg>
+      <h1>Torneo de Truco IMS 2026</h1>
+      <div class="pills">
+        <span class="p-y">18 de Diciembre</span>
+        <span class="p-d">Equipos de 3</span>
+      </div>
+    </header>
+    <main class="bd">
+      <div id="msg" class="off"></div>
+      <section id="v1">
+        <p class="lead">Ingresá tu DNI sin puntos para validar tu lugar en nómina y anotar a tu equipo de 3 o sumarte individualmente.</p>
+        <div class="f">
+          <label for="dni">Tu DNI</label>
+          <input class="inp" type="tel" inputmode="numeric" id="dni" placeholder="Ej: 29072999" onkeydown="if(event.key==='Enter')buscarDni()">
+        </div>
+        <button id="b1" class="btn by" onclick="buscarDni()">Ingresar</button>
+      </section>
+      <section id="vYa" class="off">
+        <div id="yaTxt" class="al al-w"></div>
+        <button class="btn bs" onclick="resetear()">Consultar otro DNI</button>
+      </section>
+      <section id="v2" class="off">
+        <div id="yo" class="chip"></div>
+        <div class="tabs">
+          <div id="tEq" class="tab on" onclick="setModo('EQUIPO')">Equipo de 3</div>
+          <div id="tSo" class="tab" onclick="setModo('SOLO')">Me anoto solo/a</div>
+        </div>
+        <div id="bEq">
+          <div class="f">
+            <label for="eq">Nombre del equipo</label>
+            <input class="inp" type="text" id="eq" maxlength="35" placeholder="Ej: Los del Envido">
+          </div>
+          <div class="f">
+            <label for="q2">Compañero/a 2</label>
+            <div id="s2" class="sel off"></div>
+            <div id="w2">
+              <input class="inp" type="text" id="q2" placeholder="Buscá por apellido o nombre..." oninput="filtrar(2)" onfocus="filtrar(2)">
+              <div id="l2" class="list off"></div>
+            </div>
+          </div>
+          <div class="f">
+            <label for="q3">Compañero/a 3</label>
+            <div id="s3" class="sel off"></div>
+            <div id="w3">
+              <input class="inp" type="text" id="q3" placeholder="Buscá por apellido o nombre..." oninput="filtrar(3)" onfocus="filtrar(3)">
+              <div id="l3" class="list off"></div>
+            </div>
+          </div>
+        </div>
+        <div id="bSo" class="off">
+          <div class="al al-w">Te anotamos individual y te armamos equipo con otros compañeros que elijan esta opción.</div>
+        </div>
+        <div class="f">
+          <label for="tel">WhatsApp de contacto (opcional)</label>
+          <input class="inp" type="tel" id="tel" placeholder="Ej: 11 5555-4444">
+        </div>
+        <button id="b2" class="btn by" onclick="enviar()">Confirmar inscripción</button>
+        <button class="btn bs" onclick="resetear()">Cancelar</button>
+      </section>
+      <section id="vOk" class="off">
+        <div id="tkt" class="tkt"></div>
+        <button class="btn bs" onclick="resetear()">Volver al inicio</button>
+      </section>
+    </main>
+    <footer class="ft">Torneo de Truco IMS · 18 de Diciembre</footer>
+  </div>
+  <script>
+    var API_URL = "https://script.google.com/macros/s/AKfycbxT_0xS-vcwCbnfchD7JpYbYzIcWxRU28vX_EMrGVmclTBoNCPa8Sz1Z21Q0aP5-PeCOg/exec";
+    var u=null,disp=[],modo='EQUIPO',c2=null,c3=null;
+    function $(id){return document.getElementById(id)}
+    function aviso(t,e){var m=$('msg');m.className='al '+(e?'al-e':'al-w');m.innerText=t;m.classList.remove('off')}
+    function noAviso(){$('msg').classList.add('off')}
+    function ver(id){['v1','vYa','v2','vOk'].forEach(function(v){$(v).classList.toggle('off',v!==id)})}
+    function api(params){
+      return new Promise(function(resolve,reject){
+        var cb='cb_'+Date.now()+'_'+Math.floor(Math.random()*9999);
+        var s=document.createElement('script');
+        var t=setTimeout(function(){limpiar();reject(new Error('Sin respuesta del servidor. Verificá los permisos del script.'))},15000);
+        function limpiar(){clearTimeout(t);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s)}
+        window[cb]=function(d){limpiar();resolve(d)};
+        s.onerror=function(){limpiar();reject(new Error('No se pudo conectar con la planilla.'))};
+        var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]||'')}).join('&');
+        s.src=API_URL+(API_URL.indexOf('?')!==-1?'&':'?')+q+'&callback='+cb;
+        document.body.appendChild(s);
+      });
+    }
+    function buscarDni(){
+      noAviso();
+      var d=$('dni').value.trim();
+      if(!d){aviso('Ingresá tu DNI para continuar.',1);return}
+      var b=$('b1');b.disabled=true;b.innerText='Consultando...';
+      api({action:'verificar',dni:d}).then(function(r){
+        b.disabled=false;b.innerText='Ingresar';
+        if(!r||r.status==='ERROR'||r.status==='NO_ENCONTRADO'){aviso((r&&r.message)||'Error al validar DNI.',1);return}
+        if(r.status==='YA_INSCRIPTO'){
+          var list=r.companeros&&r.companeros.length?'<br><br><strong>Integrantes:</strong><br>• '+r.companeros.join('<br>• '):'';
+          $('yaTxt').innerHTML='<strong>¡Hola '+r.usuario.nombre+'! Ya estás inscripto/a.</strong><br><br>Equipo: <strong>'+r.usuario.equipo+'</strong>'+list;
+          ver('vYa');return;
+        }
+        u=r.usuario;disp=r.disponibles||[];
+        $('yo').innerHTML='Anotás como: <strong>'+u.nombre+'</strong>';
+        ver('v2');
+      }).catch(function(e){
+        b.disabled=false;b.innerText='Ingresar';
+        aviso(e.message,1);
+      });
+    }
+    function setModo(m){
+      modo=m;
+      $('tEq').classList.toggle('on',m==='EQUIPO');
+      $('tSo').classList.toggle('on',m==='SOLO');
+      $('bEq').classList.toggle('off',m!=='EQUIPO');
+      $('bSo').classList.toggle('off',m!=='SOLO');
+      noAviso();
+    }
+    function filtrar(n){
+      var q=$('q'+n).value.toLowerCase().trim(),l=$('l'+n),ot=n===2?c3:c2;
+      var res=disp.filter(function(p){return(!ot||p.dni!==ot.dni)&&p.nombre.toLowerCase().indexOf(q)!==-1}).slice(0,40);
+      l.innerHTML=res.length?res.map(function(p){return'<div class="row" onclick="elegir('+n+',\''+p.dni+'\')"><span>'+p.nombre+'</span><span class="tag">Elegir</span></div>'}).join(''):'<div class="row" style="color:#888;cursor:default">Sin resultados</div>';
+      l.classList.remove('off');
+    }
+    function elegir(n,dni){
+      var p=disp.find(function(x){return x.dni===dni});if(!p)return;
+      if(n===2)c2=p;else c3=p;
+      $('w'+n).classList.add('off');$('l'+n).classList.add('off');
+      var s=$('s'+n);s.innerHTML='<span>'+p.nombre+'</span><button type="button" class="rm" onclick="quitar('+n+')">Cambiar</button>';s.classList.remove('off');
+    }
+    function quitar(n){
+      if(n===2)c2=null;else c3=null;
+      $('s'+n).classList.add('off');$('q'+n).value='';$('w'+n).classList.remove('off');
+    }
+    function enviar(){
+      noAviso();
+      var b=$('b2');b.disabled=true;b.innerText='Guardando...';
+      api({action:'registrar',modo:modo,dni1:u.dni,nombreEquipo:$('eq').value,dni2:c2?c2.dni:'',dni3:c3?c3.dni:'',telefono:$('tel').value}).then(function(r){
+        b.disabled=false;b.innerText='Confirmar inscripción';
+        if(!r||!r.ok){aviso((r&&r.message)||'No se pudo guardar.',1);return}
+        $('tkt').innerHTML='<div class="tkt-ok">✓ INSCRIPCIÓN CONFIRMADA</div><h3>'+r.equipo+'</h3><div style="color:#94A3B8;font-size:13px">Torneo de Truco IMS · 18 de Diciembre</div><hr>'+r.integrantes.map(function(x,i){return'<div>🃏 Jugador '+(i+1)+': '+x+'</div>'}).join('');
+        ver('vOk');
+      }).catch(function(e){
+        b.disabled=false;b.innerText='Confirmar inscripción';
+        aviso(e.message,1);
+      });
+    }
+    function resetear(){
+      u=null;disp=[];c2=null;c3=null;
+      $('dni').value='';$('eq').value='';$('tel').value='';
+      quitar(2);quitar(3);setModo('EQUIPO');noAviso();ver('v1');
+    }
+  </script>
+</body>
+</html>
