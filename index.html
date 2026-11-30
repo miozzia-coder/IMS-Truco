@@ -116,10 +116,6 @@
         </div>
         <div id="bEq">
           <div class="f">
-            <label for="eq">Nombre del equipo</label>
-            <input class="inp" type="text" id="eq" maxlength="35" placeholder="Ej: Los del Envido">
-          </div>
-          <div class="f">
             <label for="q2">Compañero/a 2</label>
             <div id="s2" class="sel off"></div>
             <div id="w2">
@@ -221,7 +217,7 @@
     function enviar(){
       noAviso();
       var b=$('b2');b.disabled=true;b.innerText='Guardando...';
-      api({action:'registrar',modo:modo,dni1:u.dni,nombreEquipo:$('eq').value,dni2:c2?c2.dni:'',dni3:c3?c3.dni:'',telefono:$('tel').value}).then(function(r){
+      api({action:'registrar',modo:modo,dni1:u.dni,dni2:c2?c2.dni:'',dni3:c3?c3.dni:'',telefono:$('tel').value}).then(function(r){
         b.disabled=false;b.innerText='Confirmar inscripción';
         if(!r||!r.ok){aviso((r&&r.message)||'No se pudo guardar.',1);return}
         $('tkt').innerHTML='<div class="tkt-ok">✓ INSCRIPCIÓN CONFIRMADA</div><h3>'+r.equipo+'</h3><div style="color:#94A3B8;font-size:13px">Torneo de Truco IMS · 18 de Diciembre</div><hr>'+r.integrantes.map(function(x,i){return'<div>🃏 Jugador '+(i+1)+': '+x+'</div>'}).join('');
@@ -233,7 +229,7 @@
     }
     function resetear(){
       u=null;disp=[];c2=null;c3=null;
-      $('dni').value='';$('eq').value='';$('tel').value='';
+      $('dni').value='';$('tel').value='';
       quitar(2);quitar(3);setModo('EQUIPO');noAviso();ver('v1');
     }
   </script>
