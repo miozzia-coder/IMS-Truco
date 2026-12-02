@@ -33,9 +33,6 @@
     .by{background:var(--y);color:var(--bk)}
     .by:hover:not(:disabled){background:var(--yd)}
     .bs{background:#FFF;color:var(--mu);border:1.5px solid var(--bd);margin-top:10px;font-size:14px}
-    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F1F3F6;padding:4px;border-radius:12px;margin-bottom:18px}
-    .tab{padding:10px;text-align:center;font-size:13.5px;font-weight:700;border-radius:9px;cursor:pointer;color:var(--mu)}
-    .tab.on{background:#FFF;color:var(--bk);box-shadow:0 2px 6px rgba(0,0,0,.07)}
     .chip{background:var(--ys);border:1px solid #F5D08A;padding:12px 14px;border-radius:12px;margin-bottom:16px;font-size:14px}
     .al{padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:16px}
     .al-e{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
@@ -97,7 +94,7 @@
     <main class="bd">
       <div id="msg" class="off"></div>
       <section id="v1">
-        <p class="lead">Ingresá tu DNI sin puntos para validar tu lugar en nómina y anotar a tu equipo de 3 o sumarte individualmente.</p>
+        <p class="lead">Ingresá tu DNI sin puntos para validar tu lugar en nómina y anotar a tu equipo de 3.</p>
         <div class="f">
           <label for="dni">Tu DNI</label>
           <input class="inp" type="tel" inputmode="numeric" id="dni" placeholder="Ej: 29072999" onkeydown="if(event.key==='Enter')buscarDni()">
@@ -110,10 +107,6 @@
       </section>
       <section id="v2" class="off">
         <div id="yo" class="chip"></div>
-        <div class="tabs">
-          <div id="tEq" class="tab on" onclick="setModo('EQUIPO')">Equipo de 3</div>
-          <div id="tSo" class="tab" onclick="setModo('SOLO')">Me anoto solo/a</div>
-        </div>
         <div id="bEq">
           <div class="f">
             <label for="q2">Compañero/a 2</label>
@@ -132,9 +125,6 @@
             </div>
           </div>
         </div>
-        <div id="bSo" class="off">
-          <div class="al al-w">Te anotamos individual y te armamos equipo con otros compañeros que elijan esta opción.</div>
-        </div>
         <div class="f">
           <label for="tel">WhatsApp de contacto (opcional)</label>
           <input class="inp" type="tel" id="tel" placeholder="Ej: 11 5555-4444">
@@ -151,7 +141,7 @@
   </div>
   <script>
     var API_URL = "https://script.google.com/macros/s/AKfycbxT_0xS-vcwCbnfchD7JpYbYzIcWxRU28vX_EMrGVmclTBoNCPa8Sz1Z21Q0aP5-PeCOg/exec";
-    var u=null,disp=[],modo='EQUIPO',c2=null,c3=null;
+    var u=null,disp=[],c2=null,c3=null;
     function $(id){return document.getElementById(id)}
     function aviso(t,e){var m=$('msg');m.className='al '+(e?'al-e':'al-w');m.innerText=t;m.classList.remove('off')}
     function noAviso(){$('msg').classList.add('off')}
@@ -190,14 +180,6 @@
         aviso(e.message,1);
       });
     }
-    function setModo(m){
-      modo=m;
-      $('tEq').classList.toggle('on',m==='EQUIPO');
-      $('tSo').classList.toggle('on',m==='SOLO');
-      $('bEq').classList.toggle('off',m!=='EQUIPO');
-      $('bSo').classList.toggle('off',m!=='SOLO');
-      noAviso();
-    }
     function filtrar(n){
       var q=$('q'+n).value.toLowerCase().trim(),l=$('l'+n),ot=n===2?c3:c2;
       var res=disp.filter(function(p){return(!ot||p.dni!==ot.dni)&&p.nombre.toLowerCase().indexOf(q)!==-1}).slice(0,40);
@@ -217,7 +199,7 @@
     function enviar(){
       noAviso();
       var b=$('b2');b.disabled=true;b.innerText='Guardando...';
-      api({action:'registrar',modo:modo,dni1:u.dni,dni2:c2?c2.dni:'',dni3:c3?c3.dni:'',telefono:$('tel').value}).then(function(r){
+      api({action:'registrar',modo:'EQUIPO',dni1:u.dni,dni2:c2?c2.dni:'',dni3:c3?c3.dni:'',telefono:$('tel').value}).then(function(r){
         b.disabled=false;b.innerText='Confirmar inscripción';
         if(!r||!r.ok){aviso((r&&r.message)||'No se pudo guardar.',1);return}
         $('tkt').innerHTML='<div class="tkt-ok">✓ INSCRIPCIÓN CONFIRMADA</div><h3>'+r.equipo+'</h3><div style="color:#94A3B8;font-size:13px">Torneo de Truco IMS · 18 de Diciembre</div><hr>'+r.integrantes.map(function(x,i){return'<div>🃏 Jugador '+(i+1)+': '+x+'</div>'}).join('');
@@ -230,7 +212,7 @@
     function resetear(){
       u=null;disp=[];c2=null;c3=null;
       $('dni').value='';$('tel').value='';
-      quitar(2);quitar(3);setModo('EQUIPO');noAviso();ver('v1');
+      quitar(2);quitar(3);noAviso();ver('v1');
     }
   </script>
 </body>
