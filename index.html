@@ -37,13 +37,20 @@
     .al{padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:16px}
     .al-e{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
     .al-w{background:var(--ys);border:1px solid #FDE68A;color:#78350F}
-    .list{max-height:190px;overflow-y:auto;border:1px solid var(--bd);border-radius:12px;margin-top:8px;background:#FFF}
+    .list{max-height:210px;overflow-y:auto;border:1px solid var(--bd);border-radius:12px;margin-top:8px;background:#FFF}
     .row{padding:11px 13px;font-size:14px;border-bottom:1px solid #F1F5F9;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
     .row:last-child{border-bottom:none}
     .row:hover{background:var(--ys)}
+    .row-ext{background:#F8FAFC;color:#1E40AF;font-weight:700}
+    .row-ext:hover{background:#EFF6FF}
     .tag{font-size:11.5px;font-weight:800;background:var(--y);color:var(--bk);padding:3px 8px;border-radius:6px;flex-shrink:0}
+    .tag-ext{background:#DBEAFE;color:#1E40AF}
     .sel{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ys);border:1.5px solid var(--y);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700}
     .rm{background:none;border:none;color:#991B1B;font-weight:800;cursor:pointer;font-size:13px;flex-shrink:0}
+    .ext-box{background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px;margin-top:6px}
+    .ext-box .inp{height:44px;font-size:15px;margin-bottom:8px;background:#FFF}
+    .ext-acts{display:flex;gap:8px}
+    .ext-acts button{flex:1;min-height:40px;padding:8px;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;border:none}
     .tkt{background:linear-gradient(180deg,#181C24 0%,var(--bk) 100%);color:#FFF;border-radius:16px;padding:20px;margin-bottom:14px}
     .tkt-ok{display:inline-block;background:rgba(16,185,129,.18);color:#34D399;border:1px solid rgba(52,211,153,.35);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:10px}
     .tkt h3{margin:0 0 4px;font-size:19px;color:var(--y)}
@@ -88,7 +95,7 @@
     <main class="bd">
       <div id="msg" class="off"></div>
       <section id="v1">
-        <p class="lead">Ingresá tu DNI sin puntos para validar tu lugar en nómina y anotar a tu equipo de 3.</p>
+        <p class="lead">Ingresá tu DNI sin puntos para anotar a tu equipo de 3 (pueden participar internos de IMS e invitados externos).</p>
         <div class="f">
           <label for="dni">Tu DNI</label>
           <input class="inp" type="tel" inputmode="numeric" id="dni" placeholder="Ej: 29072999" onkeydown="if(event.key==='Enter')buscarDni()">
@@ -101,21 +108,41 @@
       </section>
       <section id="v2" class="off">
         <div id="yo" class="chip"></div>
+        <div id="ext1Box" class="f off">
+          <label for="nom1">Tu Nombre y Apellido (Externo / Invitado)</label>
+          <input class="inp" type="text" id="nom1" placeholder="Ej: Juan Pérez">
+        </div>
         <div id="bEq">
           <div class="f">
             <label for="q2">Compañero/a 2</label>
             <div id="s2" class="sel off"></div>
             <div id="w2">
-              <input class="inp" type="text" id="q2" placeholder="Buscá por apellido o nombre..." oninput="filtrar(2)" onfocus="filtrar(2)">
+              <input class="inp" type="text" id="q2" placeholder="Buscá en nómina o cargá externo..." oninput="filtrar(2)" onfocus="filtrar(2)">
               <div id="l2" class="list off"></div>
+            </div>
+            <div id="e2" class="ext-box off">
+              <input class="inp" type="text" id="en2" placeholder="Nombre y Apellido del externo">
+              <input class="inp" type="tel" inputmode="numeric" id="ed2" placeholder="DNI sin puntos">
+              <div class="ext-acts">
+                <button type="button" class="by" onclick="confirmarExt(2)">Agregar</button>
+                <button type="button" style="background:#FFF;border:1px solid #CBD5E1;color:#5E6A78" onclick="cancelarExt(2)">Volver</button>
+              </div>
             </div>
           </div>
           <div class="f">
             <label for="q3">Compañero/a 3</label>
             <div id="s3" class="sel off"></div>
             <div id="w3">
-              <input class="inp" type="text" id="q3" placeholder="Buscá por apellido o nombre..." oninput="filtrar(3)" onfocus="filtrar(3)">
+              <input class="inp" type="text" id="q3" placeholder="Buscá en nómina o cargá externo..." oninput="filtrar(3)" onfocus="filtrar(3)">
               <div id="l3" class="list off"></div>
+            </div>
+            <div id="e3" class="ext-box off">
+              <input class="inp" type="text" id="en3" placeholder="Nombre y Apellido del externo">
+              <input class="inp" type="tel" inputmode="numeric" id="ed3" placeholder="DNI sin puntos">
+              <div class="ext-acts">
+                <button type="button" class="by" onclick="confirmarExt(3)">Agregar</button>
+                <button type="button" style="background:#FFF;border:1px solid #CBD5E1;color:#5E6A78" onclick="cancelarExt(3)">Volver</button>
+              </div>
             </div>
           </div>
         </div>
@@ -135,7 +162,7 @@
   </div>
   <script>
     var API_URL = "https://script.google.com/macros/s/AKfycbxT_0xS-vcwCbnfchD7JpYbYzIcWxRU28vX_EMrGVmclTBoNCPa8Sz1Z21Q0aP5-PeCOg/exec";
-    var u=null,disp=[],c2=null,c3=null;
+    var u=null,esExt1=false,disp=[],c2=null,c3=null;
     function $(id){return document.getElementById(id)}
     function aviso(t,e){var m=$('msg');m.className='al '+(e?'al-e':'al-w');m.innerText=t;m.classList.remove('off')}
     function noAviso(){$('msg').classList.add('off')}
@@ -160,14 +187,20 @@
       var b=$('b1');b.disabled=true;b.innerText='Consultando...';
       api({action:'verificar',dni:d}).then(function(r){
         b.disabled=false;b.innerText='Ingresar';
-        if(!r||r.status==='ERROR'||r.status==='NO_ENCONTRADO'){aviso((r&&r.message)||'Error al validar DNI.',1);return}
+        if(!r||r.status==='ERROR'){aviso((r&&r.message)||'Error al validar DNI.',1);return}
         if(r.status==='YA_INSCRIPTO'){
           var list=r.companeros&&r.companeros.length?'<br><br><strong>Integrantes:</strong><br>• '+r.companeros.join('<br>• '):'';
           $('yaTxt').innerHTML='<strong>¡Hola '+r.usuario.nombre+'! Ya estás inscripto/a.</strong><br><br>Equipo: <strong>'+r.usuario.equipo+'</strong>'+list;
           ver('vYa');return;
         }
-        u=r.usuario;disp=r.disponibles||[];
-        $('yo').innerHTML='Anotás como: <strong>'+u.nombre+'</strong>';
+        u=r.usuario;esExt1=!!r.esExterno;disp=r.disponibles||[];
+        if(esExt1){
+          $('yo').innerHTML='Anotás como invitado/externo · DNI: <strong>'+u.dni+'</strong>';
+          $('ext1Box').classList.remove('off');
+        }else{
+          $('yo').innerHTML='Anotás como: <strong>'+u.nombre+'</strong>';
+          $('ext1Box').classList.add('off');
+        }
         ver('v2');
       }).catch(function(e){
         b.disabled=false;b.innerText='Ingresar';
@@ -175,25 +208,61 @@
       });
     }
     function filtrar(n){
-      var q=$('q'+n).value.toLowerCase().trim(),l=$('l'+n),ot=n===2?c3:c2;
-      var res=disp.filter(function(p){return(!ot||p.dni!==ot.dni)&&p.nombre.toLowerCase().indexOf(q)!==-1}).slice(0,40);
-      l.innerHTML=res.length?res.map(function(p){return'<div class="row" onclick="elegir('+n+',\''+p.dni+'\')"><span>'+p.nombre+'</span><span class="tag">Elegir</span></div>'}).join(''):'<div class="row" style="color:#888;cursor:default">Sin resultados</div>';
+      var raw=$('q'+n).value.trim(),q=raw.toLowerCase(),l=$('l'+n),ot=n===2?c3:c2;
+      var res=disp.filter(function(p){return(!ot||p.dni!==ot.dni)&&p.nombre.toLowerCase().indexOf(q)!==-1}).slice(0,30);
+      var html=res.map(function(p){
+        return'<div class="row" onclick="elegir('+n+',\''+p.dni+'\')"><span>'+p.nombre+'</span><span class="tag">Elegir</span></div>';
+      }).join('');
+      var lbl=raw?'+ Agregar "'+raw.replace(/</g,'')+'" como externo':'+ No está en nómina (cargar externo)';
+      html+='<div class="row row-ext" onclick="abrirExt('+n+')"><span>'+lbl+'</span><span class="tag tag-ext">Externo</span></div>';
+      l.innerHTML=html;
       l.classList.remove('off');
     }
     function elegir(n,dni){
       var p=disp.find(function(x){return x.dni===dni});if(!p)return;
-      if(n===2)c2=p;else c3=p;
-      $('w'+n).classList.add('off');$('l'+n).classList.add('off');
+      if(n===2)c2={dni:p.dni,nombre:p.nombre,ext:false};else c3={dni:p.dni,nombre:p.nombre,ext:false};
+      $('w'+n).classList.add('off');$('l'+n).classList.add('off');$('e'+n).classList.add('off');
       var s=$('s'+n);s.innerHTML='<span>'+p.nombre+'</span><button type="button" class="rm" onclick="quitar('+n+')">Cambiar</button>';s.classList.remove('off');
+    }
+    function abrirExt(n){
+      $('en'+n).value=$('q'+n).value.trim();
+      $('ed'+n).value='';
+      $('w'+n).classList.add('off');$('l'+n).classList.add('off');
+      $('e'+n).classList.remove('off');
+    }
+    function cancelarExt(n){
+      $('e'+n).classList.add('off');
+      $('w'+n).classList.remove('off');
+    }
+    function confirmarExt(n){
+      noAviso();
+      var nom=$('en'+n).value.trim();
+      var dni=$('ed'+n).value.replace(/\D/g,'').trim();
+      if(!nom){aviso('Ingresá el nombre y apellido del externo.',1);return}
+      if(!dni||dni.length<6){aviso('Ingresá un DNI válido para el externo.',1);return}
+      var obj={dni:dni,nombre:nom,ext:true};
+      if(n===2)c2=obj;else c3=obj;
+      $('e'+n).classList.add('off');
+      var s=$('s'+n);s.innerHTML='<span>'+nom+' <small style="color:#5E6A78">(Ext. · DNI '+dni+')</small></span><button type="button" class="rm" onclick="quitar('+n+')">Cambiar</button>';s.classList.remove('off');
     }
     function quitar(n){
       if(n===2)c2=null;else c3=null;
-      $('s'+n).classList.add('off');$('q'+n).value='';$('w'+n).classList.remove('off');
+      $('s'+n).classList.add('off');$('e'+n).classList.add('off');
+      $('q'+n).value='';$('w'+n).classList.remove('off');
     }
     function enviar(){
       noAviso();
+      var nom1=esExt1?$('nom1').value.trim():u.nombre;
+      if(esExt1&&!nom1){aviso('Ingresá tu nombre y apellido para continuar.',1);return}
+      if(!c2||!c3){aviso('Seleccioná o cargá a tus 2 compañeros.',1);return}
       var b=$('b2');b.disabled=true;b.innerText='Guardando...';
-      api({action:'registrar',modo:'EQUIPO',dni1:u.dni,dni2:c2?c2.dni:'',dni3:c3?c3.dni:'',telefono:$('tel').value}).then(function(r){
+      api({
+        action:'registrar',
+        dni1:u.dni,nom1:nom1,
+        dni2:c2.dni,nom2:c2.nombre,
+        dni3:c3.dni,nom3:c3.nombre,
+        telefono:$('tel').value
+      }).then(function(r){
         b.disabled=false;b.innerText='Confirmar inscripción';
         if(!r||!r.ok){aviso((r&&r.message)||'No se pudo guardar.',1);return}
         $('tkt').innerHTML='<div class="tkt-ok">✓ INSCRIPCIÓN CONFIRMADA</div><h3>'+r.equipo+'</h3><div style="color:#94A3B8;font-size:13px">Torneo de Truco IMS · 18 de Diciembre</div><hr>'+r.integrantes.map(function(x,i){return'<div>🃏 Jugador '+(i+1)+': '+x+'</div>'}).join('');
@@ -204,8 +273,9 @@
       });
     }
     function resetear(){
-      u=null;disp=[];c2=null;c3=null;
-      $('dni').value='';$('tel').value='';
+      u=null;esExt1=false;disp=[];c2=null;c3=null;
+      $('dni').value='';$('nom1').value='';$('tel').value='';
+      $('ext1Box').classList.add('off');
       quitar(2);quitar(3);noAviso();ver('v1');
     }
   </script>
